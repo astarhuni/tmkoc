@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+    <title>Download | King Store</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .download-app {
+            padding: 40px 20px 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 24px;
+        }
+
+        .success-title {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--accent-dark);
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .success-subtitle {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .access-key-card {
+            background: #ffffff;
+            border: 1.5px dashed var(--accent);
+            border-radius: 20px;
+            padding: 24px;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 32px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.08);
+        }
+
+        .key-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .key-value {
+            font-size: 22px;
+            font-weight: 900;
+            color: #000;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: #f1f5f9;
+            color: var(--text-primary);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .copy-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .copy-btn.copied {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .action-cards {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #0A3CA6, #002266);
+            color: #ffffff;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 12px 30px rgba(10, 60, 166, 0.3);
+            cursor: pointer;
+            border: none;
+        }
+
+        .download-btn:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Download Loader -->
+        <div id="downloadLoader" style="position: fixed; inset: 0; z-index: 2000; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: var(--transition);">
+            <div class="loading-spinner"></div>
+            <p style="margin-top: 16px; color: var(--text-secondary); font-weight: 600; font-size: 15px; letter-spacing: 0.5px;">Generating your Access Key...</p>
+        </div>
+
+        <main class="download-app" id="downloadContent" style="visibility: hidden;">
+            <svg class="success-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="12" fill="#22C55E" fill-opacity="0.2"/>
+                <circle cx="12" cy="12" r="9" fill="#22C55E"/>
+                <path d="M8 12L11 15L16 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <h1 class="success-title">Payment Verified!</h1>
+            <p class="success-subtitle">Your transaction was successful. Save your access key below.</p>
+
+            <div class="access-key-card">
+                <div class="key-label">Your Unique Access Key</div>
+                <div class="key-value" id="accessKeyDisplay">LOADING...</div>
+                <button class="copy-btn" id="copyBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 4V16C8 17.1046 8.89543 18 10 18H20C21.1046 18 22 17.1046 22 16V4C22 2.89543 21.1046 2 20 2H10C8.89543 2 8 2.89543 8 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16 18V20C16 21.1046 15.1046 22 14 22H4C2.89543 22 2 21.1046 2 20V8C2 6.89543 2.89543 6 4 6H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span id="copyText">Copy Key</span>
+                </button>
+            </div>
+
+            <div class="action-cards">
+                <a href="#" class="download-btn" id="downloadApkBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15M7 10L12 15M12 15L17 10M12 15V3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Download App (APK)
+                </a>
+                
+                <a href="https://t.me/KingPatcherSupplier" target="_blank" class="secondary-btn" style="text-align: center; text-decoration: none; display: block; padding: 18px; font-weight: 800; background: #f9fafb; border: 1px solid #e2e8f0; border-radius: 16px; color: #64748b; margin-top: 8px;">
+                    Contact Support
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const BASE_DB_URL = 'https://king-store-b355f-default-rtdb.firebaseio.com';
+
+        async function fetchDownloadData() {
+            try {
+                // Fetch Access Key
+                const keyResponse = await fetch(`${BASE_DB_URL}/access_key.json`);
+                const key = await keyResponse.json();
+                
+                // Fetch Download URL
+                const urlResponse = await fetch(`${BASE_DB_URL}/download_url.json`);
+                const url = await urlResponse.json();
+
+                updateUI(key, url);
+            } catch (error) {
+                console.error('Error fetching download data:', error);
+                const localKey = localStorage.getItem('kingStore_accessKey') || 'KP-VERIFIED-2026';
+                updateUI(localKey, 'https://t.me/KingPatcherSupplier');
+            }
+        }
+
+        function updateUI(key, url) {
+            const keyDisplay = document.getElementById('accessKeyDisplay');
+            const downloadBtn = document.getElementById('downloadApkBtn');
+            
+            if (keyDisplay) keyDisplay.innerText = key;
+            if (downloadBtn) {
+                downloadBtn.href = url;
+            }
+
+            // Hide loader
+            const loader = document.getElementById('downloadLoader');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.display = 'none';
+                document.getElementById('downloadContent').style.visibility = 'visible';
+            }, 400);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const copyBtn = document.getElementById('copyBtn');
+            const copyText = document.getElementById('copyText');
+            
+            fetchDownloadData();
+
+            // Copy logic
+            copyBtn.onclick = () => {
+                const key = document.getElementById('accessKeyDisplay').innerText;
+                navigator.clipboard.writeText(key).then(() => {
+                    copyBtn.classList.add('copied');
+                    copyText.innerText = 'Copied!';
+                    
+                    setTimeout(() => {
+                        copyBtn.classList.remove('copied');
+                        copyText.innerText = 'Copy Key';
+                    }, 2000);
+                });
+            };
+        });
+    </script>
+</body>
+</html>

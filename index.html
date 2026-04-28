@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+    <title>King Store | Elite Analytics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ════════════════ MAIN APP ════════════════ -->
+    <div class="app" id="mainApp">
+        <header class="main-header">
+            <div class="header-left">
+                <button id="menuBtn" class="menu-trigger">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828859.png" class="menu-icon" alt="Menu">
+                </button>
+            </div>
+            <div class="header-right">
+                <h1 class="brand-name" style="font-size: 22px; font-weight: 500;">KingPatcher <span
+                        style="color: #FFB800; font-weight: 700;">Premium</span></h1>
+            </div>
+        </header>
+
+        <div class="search-container">
+            <div class="search-bar">
+                <img src="https://cdn-icons-png.flaticon.com/512/54/54481.png" class="search-icon" alt="Search">
+                <input type="text" id="searchInput" placeholder="Search">
+            </div>
+        </div>
+
+        <main class="content">
+            <div id="productList" class="product-list">
+                <!-- Loading State -->
+                <div id="initialLoader" style="text-align: center; padding: 40px 20px;">
+                    <div class="loading-spinner"></div>
+                    <p style="margin-top: 16px; color: var(--text-secondary); font-weight: 600; font-size: 15px; letter-spacing: 0.5px;">Fetching Premium Tools...</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Side Drawer -->
+        <div id="drawer-navigation" class="drawer drawer-left">
+            <div class="drawer-overlay" id="leftDrawerOverlay"></div>
+            <div class="drawer-content">
+                <div class="drawer-brand"
+                    style="display: flex; flex-direction: column; align-items: center; margin-bottom: 40px; gap: 12px;">
+                    <img src="logo.png" alt="King Store Logo" style="width: 80px; height: 80px; object-fit: contain;">
+                    <div class="brand-name" style="text-align: center;">King Patcher</div>
+                </div>
+                <ul class="nav-list">
+                    <li>
+                        <a href="index.html" class="nav-link">
+                            <img src="https://cdn-icons-png.flaticon.com/512/1946/1946436.png" width="20" height="20"
+                                alt="Home">
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://t.me/KingPatcherSupplier" target="_blank" class="nav-link">
+                            <img src="https://cdn-icons-png.flaticon.com/512/2991/2991108.png" width="20" height="20"
+                                alt="Support">
+                            <span>Contact Support</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom Drawer -->
+        <div id="bottomDrawer" class="drawer drawer-bottom">
+            <div class="drawer-overlay" id="bottomDrawerOverlay"></div>
+            <div class="drawer-content">
+                <div class="drawer-handle"></div>
+
+                <div id="drawerStage1" class="drawer-stage active">
+                    <h3 class="drawer-title" id="selectedAppName">Selection</h3>
+                    <p class="drawer-subtitle">CHOOSE SYSTEM TYPE</p>
+                    <div id="gameTypeList" class="selection-list"></div>
+                    <button id="confirmGameBtn" class="primary-btn" disabled>Confirm System</button>
+                </div>
+
+                <div id="drawerStage2" class="drawer-stage">
+                    <div class="stage-back" id="backToStage1">
+                        <img src="https://cdn-icons-png.flaticon.com/512/271/271220.png" width="12" height="12"
+                            alt="Back">
+                        <span>Change Type</span>
+                    </div>
+                    <h3 class="drawer-title">Select Mode</h3>
+                    <p class="drawer-subtitle">CHOOSE ANALYSIS MODE</p>
+                    <div id="modeList" class="selection-list"></div>
+                    <button id="confirmModeBtn" class="primary-btn" disabled>Confirm Mode</button>
+                </div>
+
+                <div id="drawerStage3" class="drawer-stage">
+                    <div class="stage-back" id="backToStage2">
+                        <img src="https://cdn-icons-png.flaticon.com/512/271/271220.png" width="12" height="12"
+                            alt="Back">
+                        <span>Change Mode</span>
+                    </div>
+                    <h3 class="drawer-title">Select Plan</h3>
+                    <p class="drawer-subtitle">CHOOSE VALIDITY</p>
+                    <div id="validityList" class="selection-list"></div>
+                    <button id="paymentBtn" class="primary-btn" disabled>Proceed to Pay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

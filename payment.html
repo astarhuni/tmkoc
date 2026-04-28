@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+    <title>Secure Payment | King Store</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .payment-app {
+            padding: 24px 20px 100px;
+        }
+
+        .qr-section {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 32px;
+            text-align: center;
+            border: 1.5px solid var(--border);
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .qr-image {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 16px;
+            background: #ffffff;
+        }
+
+        .amount-display {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: #000;
+        }
+
+        .details-box {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .detail-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .label {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .val {
+            font-weight: 800;
+            color: #000;
+        }
+
+        .utr-section {
+            margin-bottom: 32px;
+        }
+
+        .utr-input-wrap {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .utr-input {
+            width: 100%;
+            padding: 20px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            outline: none;
+            transition: var(--transition);
+            background: #f9fafb;
+            text-align: center;
+        }
+
+        .utr-input:focus {
+            border-color: var(--accent);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1);
+        }
+
+        .instructions {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+            background: #fdfcf6;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #fef3c7;
+        }
+
+        .instruction-item {
+            margin-bottom: 8px;
+            display: flex;
+            gap: 10px;
+            line-height: 1.4;
+        }
+
+        .instruction-item span:first-child {
+            font-weight: 500;
+
+        }
+
+        .instruction-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .payment-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .secondary-btn {
+            width: 100%;
+            padding: 18px;
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .secondary-btn:hover {
+            background: var(--bg-accent);
+            border-color: var(--accent);
+            color: var(--accent-dark);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <!-- Payment Loader -->
+        <div id="paymentLoader" style="position: fixed; inset: 0; z-index: 2000; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: var(--transition);">
+            <div class="loading-spinner"></div>
+            <p style="margin-top: 16px; color: var(--text-secondary); font-weight: 600; font-size: 15px; letter-spacing: 0.5px;">Initializing Secure Payment...</p>
+        </div>
+
+        <main class="payment-app" id="paymentContent" style="visibility: hidden;">
+            <div class="qr-section">
+                <div class="amount-display" id="payAmount">₹0</div>
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 24px; font-weight: 700;">Scan QR to
+                    pay securely</p>
+                <img id="qrCodeImg" src="" alt="Payment QR" class="qr-image">
+                <div style="display: flex; gap: 8px; justify-content: center;">
+                    <button id="downloadQr" class="secondary-btn"
+                        style="width: auto; padding: 12px 24px; font-size: 13px;">Download QR</button>
+                </div>
+            </div>
+
+            <div class="details-box">
+                <div class="detail-row">
+                    <span class="label">System</span>
+                    <span class="val" id="prodName">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Validity</span>
+                    <span class="val" id="prodValidity">-</span>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <div class="instruction-item">
+                    <span>1.</span>
+                    <span>Scan QR using any UPI app (GPay, PhonePe etc.)</span>
+                </div>
+                <div class="instruction-item">
+                    <span>2.</span>
+                    <span>Pay exact amount and copy 12-digit UTR.</span>
+                </div>
+                <div class="instruction-item">
+                    <span>3.</span>
+                    <span>Paste UTR below and confirm payment.</span>
+                </div>
+            </div>
+
+            <div class="utr-section">
+                <div class="utr-input-wrap">
+                    <input type="text" id="utrInput" class="utr-input" placeholder="Enter 12-digit UTR" maxlength="12">
+                </div>
+                <div id="utrErrorMsg" style="color: #ef4444; font-size: 14px; text-align: center; margin-bottom: 16px; font-weight: 600; display: none;">Payment not found</div>
+                <button id="confirmPayBtn" class="primary-btn" disabled>Confirm Payment</button>
+            </div>
+
+            <div class="payment-footer">
+                <a href="https://t.me/KingPatcherSupplier" target="_blank" class="secondary-btn">Contact Support</a>
+                <a href="index.html" class="secondary-btn" style="border: none; color: #9ca3af;">Cancel Transaction</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="payment.js"></script>
+</body>
+
+</html>
